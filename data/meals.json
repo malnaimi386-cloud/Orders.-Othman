@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "سوبر شاورما",
+    "description": "شاورما دجاج مع بطاطا وثوم",
+    "price": 2.50,
+    "category": "shawarma",
+    "image": "images/shawarma.png"
+  },
+  {
+    "id": 2,
+    "name": "بروستد",
+    "description": "4 قطع مع بطاطا وكولسلو",
+    "price": 3.50,
+    "category": "broasted",
+    "image": "images/broasted.png"
+  },
+  {
+    "id": 3,
+    "name": "برجر لحم",
+    "description": "لحم بقري مع جبنة",
+    "price": 3.00,
+    "category": "burger",
+    "image": "images/burger.png"
+  }
+]

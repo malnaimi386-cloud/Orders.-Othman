@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+    <title>المنيو | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           خلفية متدرجة مع حركة
+           ========================= */
+        body {
+            background: linear-gradient(-45deg, #fff5eb, #ffffff, #ffe0c2, #fff) !important;
+            background-size: 400% 400% !important;
+            animation: backgroundMove 10s ease infinite !important;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================
+           صفحة المنيو
+        ========================= */
+
+        .menu-page {
+            padding: 15px 0 5px 0;
+            min-height: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 8px;
+            color: #2c1810;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #000 !important;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           شبكة الوجبات
+        ========================= */
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .meal-card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #f0ebe3;
+            position: relative;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(192, 168, 106, 0.12);
+            border-color: #c0a86a;
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .meal-card h3 {
+            margin: 12px 0 5px;
+            font-size: 18px;
+            color: #2c1810;
+        }
+
+        .meal-card .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c0a86a;
+        }
+
+        .meal-card .add-btn {
+            background: linear-gradient(135deg, #c0a86a, #a8894a);
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 12px;
+            transition: 0.3s;
+            touch-action: manipulation;
+            width: 100%;
+        }
+
+        .meal-card .add-btn:hover {
+            background: linear-gradient(135deg, #a8894a, #8a6e3a);
+            transform: scale(1.02);
+        }
+
+        .meal-card .add-btn:active {
+            transform: scale(0.97);
+        }
+
+        .meal-card .add-btn i {
+            margin-left: 8px;
+        }
+
+        /* ===== ✅ حالة "غير متوفر" ===== */
+        .meal-card .sold-out-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            z-index: 5;
+            animation: pulseSoldOut 1.5s infinite;
+        }
+
+        @keyframes pulseSoldOut {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .meal-card .sold-out-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+        }
+
+        .meal-card .sold-out-overlay span {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 900;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 25px;
+            border-radius: 12px;
+            border: 2px solid #ff6b6b;
+            transform: rotate(-15deg);
+        }
+
+        /* =========================
+           عجلة الحظ - معرض صور المنيو ثلاثي الأبعاد
+        ========================= */
+
+        .menu-gallery-section {
+            padding: 5px 0 30px 0;
+            background: transparent;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        .menu-gallery-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wheel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotateWheel 30s linear infinite;
+        }
+
+        .wheel:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes rotateWheel {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .wheel-item {
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            left: 50%;
+            top: 50%;
+            margin-left: -95px;
+            margin-top: -95px;
+            border-radius: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backface-visibility: visible;
+            cursor: pointer;
+        }
+
+        .wheel-item img {
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 5px solid #c0a86a;
+            box-shadow: 0 10px 30px rgba(192, 168, 106, 0.35);
+            transition: all 0.4s ease;
+        }
+
+        .wheel-item:hover img {
+            transform: scale(1.08);
+            border-color: #ff6b00;
+            box-shadow: 0 14px 40px rgba(255, 107, 0, 0.45);
+        }
+
+        .wheel-item:nth-child(1) { transform: rotateY(0deg) translateZ(290px); }
+        .wheel-item:nth-child(2) { transform: rotateY(45deg) translateZ(290px); }
+        .wheel-item:nth-child(3) { transform: rotateY(90deg) translateZ(290px); }
+        .wheel-item:nth-child(4) { transform: rotateY(135deg) translateZ(290px); }
+        .wheel-item:nth-child(5) { transform: rotateY(180deg) translateZ(290px); }
+        .wheel-item:nth-child(6) { transform: rotateY(225deg) translateZ(290px); }
+        .wheel-item:nth-child(7) { transform: rotateY(270deg) translateZ(290px); }
+        .wheel-item:nth-child(8) { transform: rotateY(315deg) translateZ(290px); }
+
+        /* =========================
+           نافذة الصورة المكبرة
+        ========================= */
+
+        .image-viewer {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 30px;
+        }
+
+        .image-viewer.show {
+            display: flex;
+        }
+
+        .image-viewer img {
+            max-width: 92%;
+            max-height: 92vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        .close-image {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: #ff6b00;
+            color: #fff;
+            font-size: 32px;
+            cursor: pointer;
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+
+        .close-image:hover {
+            background: #d95400;
+            transform: rotate(90deg);
+        }
+
+        .close-image:active {
+            transform: scale(0.9);
+        }
+
+        /* =========================
+           رسالة عدم وجود أصناف
+        ========================= */
+        .no-items {
+            text-align: center;
+            font-size: 22px;
+            color: #888;
+            padding: 50px 0;
+        }
+
+        /* =========================
+           خلفية متحركة شفافة
+        ========================= */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slideshow .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            animation: bgFade 20s infinite;
+        }
+
+        .bg-slideshow .bg-image:nth-child(1) { animation-delay: 0s; }
+        .bg-slideshow .bg-image:nth-child(2) { animation-delay: 5s; }
+        .bg-slideshow .bg-image:nth-child(3) { animation-delay: 10s; }
+        .bg-slideshow .bg-image:nth-child(4) { animation-delay: 15s; }
+
+        @keyframes bgFade {
+            0% { opacity: 0; }
+            10% { opacity: 0.4; }
+            28% { opacity: 0.4; }
+            40% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5) !important;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1024px) {
+            .wheel-item { width: 150px; height: 150px; margin-left: -75px; margin-top: -75px; }
+            .wheel-item:nth-child(1) { transform: rotateY(0deg) translateZ(220px); }
+            .wheel-item:nth-child(2) { transform: rotateY(45deg) translateZ(220px); }
+            .wheel-item:nth-child(3) { transform: rotateY(90deg) translateZ(220px); }
+            .wheel-item:nth-child(4) { transform: rotateY(135deg) translateZ(220px); }
+            .wheel-item:nth-child(5) { transform: rotateY(180deg) translateZ(220px); }
+            .wheel-item:nth-child(6) { transform: rotateY(225deg) translateZ(220px); }
+            .wheel-item:nth-child(7) { transform: rotateY(270deg) translateZ(220px); }
+            .wheel-item:nth-child(8) { transform: rotateY(315deg) translateZ(220px); }
+            .menu-gallery-container { height: 280px; max-width: 850px; }
+            .meals-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-page { padding: 10px 0 5px 0; }
+            .section-title { font-size: 28px; margin-bottom: 5px; }
+            .section-subtitle { font-size: 16px; margin-bottom: 10px; }
+            .meals-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; margin-top: 8px; }
+            .meal-card { padding: 12px; border-radius: 14px; }
+            .meal-card img { height: 140px; border-radius: 12px; }
+            .meal-card h3 { font-size: 15px; }
+            .meal-card .price { font-size: 17px; }
+            .meal-card .add-btn { font-size: 14px; padding: 10px 15px; }
+            .menu-gallery-section { padding: 5px 0 20px 0; }
+            .wheel-item { width: 120px; height: 120px; margin-left: -60px; margin-top: -60px; }
+            .wheel-item:nth-child(1) { transform: rotateY(0deg) translateZ(170px); }
+            .wheel-item:nth-child(2) { transform: rotateY(45deg) translateZ(170px); }
+            .wheel-item:nth-child(3) { transform: rotateY(90deg) translateZ(170px); }
+            .wheel-item:nth-child(4) { transform: rotateY(135deg) translateZ(170px); }
+            .wheel-item:nth-child(5) { transform: rotateY(180deg) translateZ(170px); }
+            .wheel-item:nth-child(6) { transform: rotateY(225deg) translateZ(170px); }
+            .wheel-item:nth-child(7) { transform: rotateY(270deg) translateZ(170px); }
+            .wheel-item:nth-child(8) { transform: rotateY(315deg) translateZ(170px); }
+            .menu-gallery-container { height: 230px; max-width: 650px; }
+        }
+
+        @media (max-width: 480px) {
+            .menu-page { padding: 8px 0 5px 0; }
+            .section-title { font-size: 22px; }
+            .section-subtitle { font-size: 14px; margin-bottom: 8px; }
+            .meals-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 5px; }
+            .meal-card { padding: 8px; border-radius: 10px; }
+            .meal-card img { height: 100px; border-radius: 8px; }
+            .meal-card h3 { font-size: 12px; margin-top: 5px; }
+            .meal-card .price { font-size: 13px; }
+            .meal-card .add-btn { font-size: 11px; padding: 6px 10px; margin-top: 6px; }
+            .menu-gallery-section { padding: 5px 0 15px 0; }
+            .wheel-item { width: 85px; height: 85px; margin-left: -42px; margin-top: -42px; }
+            .wheel-item:nth-child(1) { transform: rotateY(0deg) translateZ(120px); }
+            .wheel-item:nth-child(2) { transform: rotateY(45deg) translateZ(120px); }
+            .wheel-item:nth-child(3) { transform: rotateY(90deg) translateZ(120px); }
+            .wheel-item:nth-child(4) { transform: rotateY(135deg) translateZ(120px); }
+            .wheel-item:nth-child(5) { transform: rotateY(180deg) translateZ(120px); }
+            .wheel-item:nth-child(6) { transform: rotateY(225deg) translateZ(120px); }
+            .wheel-item:nth-child(7) { transform: rotateY(270deg) translateZ(120px); }
+            .wheel-item:nth-child(8) { transform: rotateY(315deg) translateZ(120px); }
+            .menu-gallery-container { height: 170px; max-width: 400px; }
+            .image-viewer img { max-width: 95%; max-height: 80vh; }
+            .close-image { width: 40px; height: 40px; font-size: 26px; top: 15px; right: 15px; }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- ===== الخلفية المتغيرة ===== -->
+<div class="bg-slideshow">
+    <div class="bg-image" style="background-image: url('images/شاورما.jpeg');"></div>
+    <div class="bg-image" style="background-image: url('images/بروستد.jpeg');"></div>
+    <div class="bg-image" style="background-image: url('images/برغر 1.jpeg');"></div>
+    <div class="bg-image" style="background-image: url('images/مشاوي.jpeg');"></div>
+</div>
+<div class="bg-overlay"></div>
+
+<!-- ===== محتوى الصفحة ===== -->
+<div class="content-wrapper">
+
+    <!-- =========================
+         الهيدر - الصورة محذوفة نهائياً ✅
+    ========================= -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <div class="logo">
+                <!-- الصورة محذوفة نهائياً ✅ -->
+                <h2>☕ Othman Orders</h2>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="menu.html" class="active">المنيو</a></li>
+                    <li><a href="offers.html">العروض</a></li>
+                    <li><a href="cart.html">السلة 🛒</a></li>
+                    <li><a href="tracking.html">تتبع الطلب</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         المنيو - عرض الأصناف حسب التصنيف (فقط النشطة)
+    ========================= -->
+
+    <section class="menu-page">
+
+        <div class="container">
+
+            <h1 class="section-title" id="pageTitle">
+                🍽️ قائمة الطعام
+            </h1>
+
+            <p class="section-subtitle" id="pageSubtitle">
+                اكتشف أشهى الوجبات من مطعم عثمان
+            </p>
+
+            <div id="menuMeals" class="meals-grid">
+                <!-- سيتم عرض الأصناف هنا بواسطة JavaScript -->
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         عجلة الحظ - معرض صور المنيو ثلاثي الأبعاد (مكبرة)
+    ========================= -->
+
+    <section class="menu-gallery-section">
+
+        <div class="container">
+
+            <h2 class="section-title" style="font-size:28px; margin-bottom:8px;">
+                🎡 صور المنيو
+            </h2>
+
+            <p class="section-subtitle" style="font-size:15px; margin-bottom:12px;">
+                اضغط على الصورة لتكبيرها
+            </p>
+
+            <div class="menu-gallery-container">
+
+                <div class="wheel" id="wheel">
+
+                    <div class="wheel-item" onclick="openImage('images/menu2.jpeg')">
+                        <img src="images/menu2.jpeg" alt="منيو مطعم عثمان 2" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('images/menu3.jpeg')">
+                        <img src="images/menu3.jpeg" alt="منيو مطعم عثمان 3" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('images/menu4.jpeg')">
+                        <img src="images/menu4.jpeg" alt="منيو مطعم عثمان 4" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('images/menu5.jpeg')">
+                        <img src="images/menu5.jpeg" alt="منيو مطعم عثمان 5" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('غلاف مطعم.jpg')">
+                        <img src="غلاف مطعم.jpg" alt="غلاف مطعم.jpg" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('images/menu6.jpeg')">
+                        <img src="images/menu6.jpeg" alt="منيو مطعم عثمان 6" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('images/menu7.jpeg')">
+                        <img src="images/menu7.jpeg" alt="منيو مطعم عثمان 7" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    <div class="wheel-item" onclick="openImage('images/menu8.jpeg')">
+                        <img src="images/menu8.jpeg" alt="منيو مطعم عثمان 8" onerror="this.src='images/logo.jpeg'">
+                    </div>
+
+                    
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         نافذة الصورة المكبرة
+    ========================= -->
+
+    <div class="image-viewer" id="imageViewer" onclick="closeImage()">
+
+        <button class="close-image" onclick="event.stopPropagation(); closeImage();">
+            ✕
+        </button>
+
+        <img id="viewerImage" src="" alt="منيو مطعم عثمان" onclick="event.stopPropagation();">
+        
+
+    </div>
+
+</div> <!-- نهاية content-wrapper -->
+
+
+<!-- =========================
+     JavaScript
+========================= -->
+
+<script>
+    // =============================================
+    // 1. دوال عرض الصور المكبرة
+    // =============================================
+
+    function openImage(image) {
+        document.getElementById("viewerImage").src = image;
+        document.getElementById("imageViewer").classList.add("show");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeImage() {
+        document.getElementById("imageViewer").classList.remove("show");
+        document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeImage();
+        }
+    });
+
+    // =============================================
+    // 2. ✅ قراءة التصنيف وعرض الأصناف النشطة فقط
+    // =============================================
+
+    function loadMeals() {
+        if (typeof mealsList === 'undefined') {
+            return;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+
+        const container = document.getElementById('menuMeals');
+        if (!container) return;
+
+        // ✅ تصفية الأصناف النشطة فقط (active !== false)
+        let filteredMeals = mealsList.filter(meal => meal.active !== false);
+
+        let pageTitle = '🍽️ قائمة الطعام';
+        let pageSubtitle = 'اكتشف أشهى الوجبات من مطعم عثمان';
+
+        // إذا كان هناك تصنيف محدد، نفلتر حسبه
+        if (category) {
+            filteredMeals = filteredMeals.filter(meal => meal.category === category);
+            pageTitle = `🍽️ ${category}`;
+            pageSubtitle = `جميع أصناف ${category} من مطعم عثمان`;
+
+            if (filteredMeals.length === 0) {
+                container.innerHTML = `<p class="no-items">❌ لا توجد وجبات متوفرة في قسم "${category}"</p>`;
+                document.getElementById('pageTitle').textContent = pageTitle;
+                document.getElementById('pageSubtitle').textContent = pageSubtitle;
+                return;
+            }
+        }
+
+        // إذا لم يتبق أي صنف نشط
+        if (filteredMeals.length === 0) {
+            container.innerHTML = `<p class="no-items">😊 لا توجد وجبات متوفرة حالياً. يرجى العودة لاحقاً.</p>`;
+            document.getElementById('pageTitle').textContent = '🍽️ قائمة الطعام';
+            document.getElementById('pageSubtitle').textContent = 'لا توجد وجبات متوفرة حالياً';
+            return;
+        }
+
+        document.getElementById('pageTitle').textContent = pageTitle;
+        document.getElementById('pageSubtitle').textContent = pageSubtitle;
+
+        let html = '';
+        filteredMeals.forEach(meal => {
+            const imagePath = meal.image ? `images/${meal.image}` : 'images/default-food.jpg';
+            html += `
+                <div class="meal-card">
+                    <img src="${imagePath}" alt="${meal.name}" onerror="this.src='images/logo.jpeg'">
+                    <h3>${meal.name}</h3>
+                    <div class="price">${meal.price.toFixed(2)} د.أ</div>
+                    <button class="add-btn" onclick="addToCartFromMenu(${meal.id})">
+                        <i class="fa-solid fa-cart-plus"></i> أضف للسلة
+                    </button>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+        updateCartCount();
+    }
+
+    // =============================================
+    // 3. دالة الإضافة إلى السلة
+    // =============================================
+
+    function addToCartFromMenu(mealId) {
+        if (typeof mealsList === 'undefined') {
+            alert('⚠️ قائمة الأصناف غير محملة!');
+            return;
+        }
+
+        const meal = mealsList.find(m => m.id === mealId);
+        if (!meal) {
+            alert('⚠️ الوجبة غير موجودة!');
+            return;
+        }
+
+        // التحقق من أن الصنف نشط
+        if (meal.active === false) {
+            alert('⚠️ هذا الصنف غير متوفر حالياً!');
+            return;
+        }
+
+        if (typeof cart !== 'undefined') {
+            const existing = cart.find(item => item.id === mealId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: meal.id,
+                    name: meal.name,
+                    price: meal.price,
+                    quantity: 1
+                });
+            }
+            if (typeof renderCart === 'function') renderCart();
+            if (typeof updateSummary === 'function') updateSummary();
+            updateCartCount();
+            alert(`✅ تم إضافة "${meal.name}" إلى السلة!`);
+        } else {
+            alert('⚠️ السلة غير متاحة حالياً');
+        }
+    }
+
+    // =============================================
+    // 4. تحديث عدد السلة في الهيدر
+    // =============================================
+
+    function updateCartCount() {
+        const cartCountSpan = document.getElementById('cartCount');
+        if (!cartCountSpan) return;
+
+        if (typeof cart !== 'undefined' && cart.length > 0) {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountSpan.textContent = totalItems;
+        } else {
+            cartCountSpan.textContent = '0';
+        }
+    }
+
+    // =============================================
+    // 5. التحكم بعجلة الحظ
+    // =============================================
+
+    const wheel = document.getElementById('wheel');
+    if (wheel) {
+        wheel.addEventListener('mouseenter', () => {
+            wheel.style.animationPlayState = 'paused';
+        });
+
+        wheel.addEventListener('mouseleave', () => {
+            wheel.style.animationPlayState = 'running';
+        });
+
+        wheel.addEventListener('touchstart', () => {
+            wheel.style.animationPlayState = 'paused';
+        });
+
+        wheel.addEventListener('touchend', () => {
+            setTimeout(() => {
+                wheel.style.animationPlayState = 'running';
+            }, 3000);
+        });
+    }
+
+    // =============================================
+    // 6. تشغيل التحميل
+    // =============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof mealsList !== 'undefined') {
+            loadMeals();
+        } else {
+            setTimeout(function() {
+                if (typeof mealsList !== 'undefined') {
+                    loadMeals();
+                }
+            }, 500);
+        }
+        setTimeout(updateCartCount, 200);
+    });
+
+    window.addEventListener('load', function() {
+        if (document.getElementById('menuMeals').innerHTML === '') {
+            loadMeals();
+        }
+        updateCartCount();
+    });
+</script>
+
+<!-- ملفات JavaScript الخارجية -->
+<script src="js/meals.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+
+</html>

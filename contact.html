@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/contact.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =============================================
+           صفحة تواصل معنا - تصميم متحرك
+           ============================================= */
+        .contact-page {
+            padding: 60px 0 80px;
+            min-height: 80vh;
+            background: linear-gradient(135deg, #f8f4eb 0%, #fff 100%);
+        }
+
+        .contact-page .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== العنوان ===== */
+        .contact-page h1 {
+            text-align: center;
+            font-size: 44px;
+            font-weight: 900;
+            color: #2c1810;
+            margin-bottom: 10px;
+            animation: fadeDown 0.8s ease;
+        }
+
+        .contact-page h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #c0a86a, #e8d5a3);
+            margin: 12px auto 0;
+            border-radius: 5px;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 17px;
+            margin-bottom: 40px;
+            animation: fadeDown 1s ease;
+        }
+
+        /* ===== البطاقة ===== */
+        .contact-box {
+            background: #fff;
+            border-radius: 28px;
+            padding: 40px 35px 35px;
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0ebe3;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .contact-box h2 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #2c1810;
+            margin-bottom: 20px;
+        }
+
+        .contact-box .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f0e8;
+            font-size: 17px;
+            color: #444;
+        }
+
+        .contact-box .info-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .contact-box .info-row i {
+            width: 28px;
+            font-size: 20px;
+            color: #c0a86a;
+            text-align: center;
+        }
+
+        .contact-box .info-row strong {
+            color: #2c1810;
+            font-weight: 700;
+        }
+
+        /* =============================================
+           الأزرار - برتقالي شفاف مع حركة
+           ============================================= */
+        .contact-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0 20px;
+        }
+
+        .contact-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 12px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            color: #ff6b00;
+            background: rgba(255, 107, 0, 0.08);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.05);
+            /* ✅ حركة مستمرة خفيفة */
+            animation: floatButton 3s ease-in-out infinite;
+        }
+
+        /* تأخير الحركة لكل زر عشان تختلف */
+        .contact-btn:nth-child(1) { animation-delay: 0s; }
+        .contact-btn:nth-child(2) { animation-delay: 0.4s; }
+        .contact-btn:nth-child(3) { animation-delay: 0.8s; }
+
+        @keyframes floatButton {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .contact-btn i {
+            font-size: 30px;
+            transition: transform 0.3s ease;
+            color: #ff6b00;
+        }
+
+        .contact-btn span {
+            font-size: 14px;
+            color: #ff6b00;
+        }
+
+        /* تأثير hover */
+        .contact-btn:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: rgba(255, 107, 0, 0.15);
+            border-color: #ff6b00;
+            box-shadow: 0 12px 35px rgba(255, 107, 0, 0.2);
+            animation-play-state: paused;
+        }
+
+        .contact-btn:hover i {
+            transform: scale(1.15) rotate(-8deg);
+        }
+
+        .contact-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== الخريطة ===== */
+        .map-container {
+            margin-top: 25px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0ebe3;
+            transition: 0.3s;
+        }
+
+        .map-container:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+            display: block;
+        }
+
+        /* ===== تأثيرات الظهور ===== */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-btn:nth-child(1) { animation: fadeUp 0.6s ease 0.1s both, floatButton 3s ease-in-out 0.1s infinite; }
+        .contact-btn:nth-child(2) { animation: fadeUp 0.6s ease 0.2s both, floatButton 3s ease-in-out 0.4s infinite; }
+        .contact-btn:nth-child(3) { animation: fadeUp 0.6s ease 0.3s both, floatButton 3s ease-in-out 0.8s infinite; }
+
+        /* ===== استجابة ===== */
+        @media (max-width: 768px) {
+            .contact-page { padding: 40px 0 60px; }
+            .contact-page h1 { font-size: 32px; }
+            .contact-box { padding: 25px 20px; }
+            .contact-buttons { grid-template-columns: 1fr; gap: 14px; }
+            .contact-btn { flex-direction: row; padding: 16px 20px; gap: 14px; justify-content: center; }
+            .contact-btn i { font-size: 24px; }
+            .contact-btn span { font-size: 16px; }
+            .map-container iframe { height: 200px; }
+            .contact-box .info-row { font-size: 15px; padding: 10px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .contact-page h1 { font-size: 26px; }
+            .contact-box h2 { font-size: 22px; }
+            .contact-btn { padding: 14px 16px; font-size: 14px; }
+            .contact-btn i { font-size: 20px; }
+            .map-container iframe { height: 170px; }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+                <h2>Othman Orders</h2>
+            </div>
+
+                       </div>
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="menu.html">المنيو</a></li>
+        <li><a href="offers.html">العروض</a></li>
+        <li><a href="cart.html">السلة 🛒</a></li>
+        <li><a href="tracking.html">تتبع الطلب</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+        <li><a href="stats.html">📊 الإحصائيات</a></li> 
+    </ul>
+</nav>
+
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <section class="contact-page">
+
+        <div class="container">
+
+            <h1>📞 تواصل معنا</h1>
+            <p class="contact-subtitle">نحن هنا لخدمتك – تواصل معنا بأي وقت</p>
+
+            <div class="contact-box">
+
+                <h2>مطعم عثمان</h2>
+
+                <div class="info-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>رقم الهاتف: <strong>0785569335</strong></span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>الموقع: <strong>الضليل - مثلث الإسمنت</strong></span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>أوقات العمل: <strong>من 11:00 صباحاً إلى 1:00 ليلاً</strong></span>
+                </div>
+
+                <!-- ===== الأزرار ===== -->
+                <div class="contact-buttons">
+
+                    <!-- زر الاتصال -->
+                    <a class="contact-btn" href="tel:0785569335">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>اتصل بنا</span>
+                    </a>
+
+                    <!-- زر الخريطة -->
+                    <a class="contact-btn" href="https://maps.app.goo.gl/gyE8FZMJtb26zx3T6" target="_blank">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>الموقع على الخريطة</span>
+                    </a>
+
+                    <!-- زر الماسنجر -->
+                    <a class="contact-btn" href="https://www.facebook.com/share/19EjFMngvW/" target="_blank">
+                        <i class="fa-brands fa-facebook-messenger"></i>
+                        <span>تواصل عبر الماسنجر</span>
+                    </a>
+
+                </div>
+
+                <!-- ===== الخريطة ===== -->
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps?q=https://maps.app.goo.gl/gyE8FZMJtb26zx3T6&output=embed"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+        // تحديث عدد السلة
+        function updateCartCount() {
+            const cartCountSpan = document.getElementById('cartCount');
+            if (!cartCountSpan) return;
+
+            if (typeof cart !== 'undefined' && cart.length > 0) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountSpan.textContent = totalItems;
+            } else {
+                cartCountSpan.textContent = '0';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(updateCartCount, 100);
+        });
+    </script>
+
+    <script src="js/meals.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>

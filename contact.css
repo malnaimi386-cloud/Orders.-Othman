@@ -1,0 +1,76 @@
+.contact-page{
+
+    padding:80px 0;
+
+}
+
+
+.contact-page h1{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.contact-box{
+
+    max-width:500px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+}
+
+
+
+.contact-box h2{
+
+    color:#ff6b00;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.contact-box p{
+
+    font-size:18px;
+
+    margin:15px 0;
+
+}
+
+
+
+.call-btn{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:15px 40px;
+
+    background:#ff6b00;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+}

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>العروض | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/offers.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           ✅ خلفية متدرجة مع حركة (نفس الرئيسية والمينو)
+           ========================= */
+        body {
+            background: linear-gradient(-45deg, #fff5eb, #ffffff, #ffe0c2, #fff) !important;
+            background-size: 400% 400% !important;
+            animation: backgroundMove 10s ease infinite !important;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================
+           صفحة العروض
+        ========================= */
+
+        .offers-page {
+            padding: 80px 0 60px;
+            background: transparent;
+            min-height: 80vh;
+        }
+
+        .offers-page .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* عنوان الصفحة */
+        .offers-page h1 {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #2c1810;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .offers-page h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #c0a86a, #e8d5a3);
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        .offers-subtitle {
+            text-align: center;
+            color: #000 !important;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        /* =============================================
+           عرض العروض جنباً إلى جنب (ثابت بدون حركة)
+           ============================================= */
+        .offers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .offer-card {
+            width: 280px;
+            height: 320px;
+            background: #fff;
+            border-radius: 25px;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.1);
+            border: 3px solid #c0a86a;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #ff6b00;
+            box-shadow: 0 16px 50px rgba(255, 107, 0, 0.25);
+        }
+
+        .offer-card:active {
+            transform: scale(0.97);
+        }
+
+        /* شارة العرض */
+        .offer-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: #ff6b00;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .offer-badge.gold {
+            background: #c0a86a;
+            box-shadow: 0 4px 15px rgba(192, 168, 106, 0.3);
+        }
+
+        .offer-badge.red {
+            background: #e74c3c;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* أيقونة العرض */
+        .offer-icon {
+            font-size: 60px;
+            color: #c0a86a;
+            margin-bottom: 10px;
+            background: #f8f6f2;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .offer-card:hover .offer-icon {
+            background: #ff6b00;
+            color: #fff;
+            transform: scale(1.05) rotate(-5deg);
+        }
+
+        /* عنوان العرض */
+        .offer-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #2c1810;
+            margin-top: 8px;
+        }
+
+        /* سعر العرض */
+        .offer-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ff6b00;
+            margin-top: 6px;
+            direction: ltr;
+        }
+
+        .offer-price::before {
+            content: '';
+        }
+
+        /* وصف العرض */
+        .offer-desc {
+            font-size: 14px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* زر الطلب */
+        .offer-btn {
+            margin-top: 15px;
+            background: linear-gradient(135deg, #c0a86a, #a8894a);
+            color: #fff;
+            border: none;
+            padding: 10px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .offer-btn:hover {
+            background: linear-gradient(135deg, #ff6b00, #e65c00);
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.3);
+        }
+
+        .offer-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* =========================
+           خلفية متحركة شفافة
+           ========================= */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slideshow .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            animation: bgFade 20s infinite;
+        }
+
+        .bg-slideshow .bg-image:nth-child(1) { animation-delay: 0s; }
+        .bg-slideshow .bg-image:nth-child(2) { animation-delay: 5s; }
+        .bg-slideshow .bg-image:nth-child(3) { animation-delay: 10s; }
+        .bg-slideshow .bg-image:nth-child(4) { animation-delay: 15s; }
+
+        @keyframes bgFade {
+            0% { opacity: 0; }
+            10% { opacity: 0.4; }
+            28% { opacity: 0.4; }
+            40% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5) !important;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================
+           استجابة للجوال
+           ========================= */
+        @media (max-width: 992px) {
+            .offer-card {
+                width: 240px;
+                height: 280px;
+                padding: 25px 20px;
+            }
+            .offer-icon {
+                font-size: 48px;
+                width: 85px;
+                height: 85px;
+            }
+            .offer-title {
+                font-size: 19px;
+            }
+            .offer-price {
+                font-size: 24px;
+            }
+            .offers-page h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .offers-page h1 {
+                font-size: 32px;
+            }
+            .offers-subtitle {
+                font-size: 16px;
+                margin-bottom: 25px;
+            }
+            .offer-card {
+                width: 200px;
+                height: 250px;
+                padding: 20px 15px;
+            }
+            .offer-icon {
+                font-size: 38px;
+                width: 70px;
+                height: 70px;
+            }
+            .offer-title {
+                font-size: 16px;
+            }
+            .offer-price {
+                font-size: 20px;
+            }
+            .offer-badge {
+                font-size: 11px;
+                padding: 4px 12px;
+                top: -10px;
+                right: -10px;
+            }
+            .offer-btn {
+                font-size: 13px;
+                padding: 8px 20px;
+            }
+            .offer-desc {
+                font-size: 12px;
+            }
+            .offers-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .offers-page h1 {
+                font-size: 26px;
+            }
+            .offers-subtitle {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+            .offer-card {
+                width: 160px;
+                height: 210px;
+                padding: 15px 12px;
+                border-width: 2px;
+                border-radius: 18px;
+            }
+            .offer-icon {
+                font-size: 30px;
+                width: 55px;
+                height: 55px;
+            }
+            .offer-title {
+                font-size: 14px;
+            }
+            .offer-price {
+                font-size: 17px;
+            }
+            .offer-badge {
+                font-size: 9px;
+                padding: 3px 10px;
+                top: -8px;
+                right: -8px;
+            }
+            .offer-btn {
+                font-size: 11px;
+                padding: 6px 15px;
+                margin-top: 10px;
+            }
+            .offer-desc {
+                font-size: 10px;
+            }
+            .offers-grid {
+                gap: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- ===== الخلفية المتغيرة ===== -->
+<div class="bg-slideshow">
+    <div class="bg-image" style="background-image: url('images/شاورما.jpeg');"></div>
+    <div class="bg-image" style="background-image: url('images/بروستد.jpeg');"></div>
+    <div class="bg-image" style="background-image: url('images/برغر 1.jpeg');"></div>
+    <div class="bg-image" style="background-image: url('images/مشاوي.jpeg');"></div>
+</div>
+<div class="bg-overlay"></div>
+
+<!-- ===== محتوى الصفحة ===== -->
+<div class="content-wrapper">
+
+    <!-- =========================
+         الهيدر
+    ========================= -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+                <h2>Othman Orders</h2>
+            </div>
+
+                      </div>
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="menu.html">المنيو</a></li>
+        <li><a href="offers.html">العروض</a></li>
+        <li><a href="cart.html">السلة 🛒</a></li>
+        <li><a href="tracking.html">تتبع الطلب</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+        <li><a href="stats.html">📊 الإحصائيات</a></li> 
+    </ul>
+</nav>
+
+
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         العروض - جنباً إلى جنب وثابتة بدون حركة
+    ========================= -->
+
+    <section class="offers-page">
+
+        <div class="container">
+
+            <h1>
+                🎡 عروضنا المميزة
+            </h1>
+
+            <p class="offers-subtitle">
+                خصومات حصرية على وجباتنا الشهية – اطلب الآن واستمتع بأفضل الأسعار!
+            </p>
+
+            <div class="offers-grid">
+
+                <!-- عرض 1: وجبة التوفير -->
+                <div class="offer-card" onclick="window.location.href='cart.html'">
+                    <span class="offer-badge">عرض اليوم</span>
+                    <div class="offer-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="offer-title">وجبة التوفير</span>
+                    <span class="offer-price">7.00 د.أ</span>
+                    <span class="offer-desc">وجبة متكاملة بسعر مميز</span>
+                    <button class="offer-btn" onclick="event.stopPropagation(); window.location.href='cart.html'">
+                        <i class="fa-solid fa-cart-plus"></i> اطلب الآن
+                    </button>
+                </div>
+
+                <!-- عرض 2: العائلي -->
+                <div class="offer-card" onclick="window.location.href='cart.html'">
+                    <span class="offer-badge gold">الأكثر طلباً</span>
+                    <div class="offer-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <span class="offer-title">العرض العائلي</span>
+                    <span class="offer-price">11.00 د.أ</span>
+                    <span class="offer-desc">وجبة تكفي العائلة بأكملها</span>
+                    <button class="offer-btn" onclick="event.stopPropagation(); window.location.href='cart.html'">
+                        <i class="fa-solid fa-cart-plus"></i> اطلب الآن
+                    </button>
+                </div>
+
+                <!-- عرض 3: العملاق -->
+                <div class="offer-card" onclick="window.location.href='cart.html'">
+                    <span class="offer-badge red">عرض خاص</span>
+                    <div class="offer-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <span class="offer-title">العرض العملاق</span>
+                    <span class="offer-price">16.00 د.أ</span>
+                    <span class="offer-desc">أكبر وجبة بأفضل سعر</span>
+                    <button class="offer-btn" onclick="event.stopPropagation(); window.location.href='cart.html'">
+                        <i class="fa-solid fa-cart-plus"></i> اطلب الآن
+                    </button>
+                </div>
+
+                <!-- عرض 4: وجبة سريعة (إضافي) -->
+                <div class="offer-card" onclick="window.location.href='cart.html'">
+                    <span class="offer-badge" style="background:#2ecc71; box-shadow:0 4px 15px rgba(46,204,113,0.3);">عرض سريع</span>
+                    <div class="offer-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="offer-title">وجبة سريعة</span>
+                    <span class="offer-price">5.00 د.أ</span>
+                    <span class="offer-desc">سريعة ولذيذة ومناسبة</span>
+                    <button class="offer-btn" onclick="event.stopPropagation(); window.location.href='cart.html'">
+                        <i class="fa-solid fa-cart-plus"></i> اطلب الآن
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div> <!-- نهاية content-wrapper -->
+
+
+<!-- =========================
+     JavaScript
+========================= -->
+
+<script>
+    // =============================================
+    // 1. تحديث عدد السلة
+    // =============================================
+
+    function updateCartCount() {
+        const cartCountSpan = document.getElementById('cartCount');
+        if (!cartCountSpan) return;
+
+        if (typeof cart !== 'undefined' && cart.length > 0) {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountSpan.textContent = totalItems;
+        } else {
+            cartCountSpan.textContent = '0';
+        }
+    }
+
+    // =============================================
+    // 2. تشغيل عند تحميل الصفحة
+    // =============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(updateCartCount, 100);
+    });
+
+    setInterval(updateCartCount, 5000);
+</script>
+
+<!-- ربط ملفات الجافا سكريبت الخارجية -->
+<script src="js/meals.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلبات | Othman Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f5f0ea;
+            color: #2c1810;
+            direction: rtl;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+        h1 {
+            font-size: 28px;
+            color: #2c1810;
+            border-bottom: 2px solid #c0a86a;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        h1 i {
+            color: #c0a86a;
+            margin-left: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background: #f8f6f2;
+            padding: 12px 15px;
+            text-align: right;
+            font-weight: 700;
+            color: #555;
+            border-bottom: 2px solid #e0d8cc;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0ebe3;
+            vertical-align: middle;
+        }
+        tr:hover td {
+            background: #faf8f5;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-badge.pending { background: #fff3cd; color: #856404; }
+        .status-badge.preparing { background: #cce5ff; color: #004085; }
+        .status-badge.delivering { background: #d4edda; color: #155724; }
+        .status-badge.completed { background: #d1ecf1; color: #0c5460; }
+        .no-orders {
+            text-align: center;
+            color: #888;
+            padding: 40px 0;
+        }
+        .refresh-btn {
+            background: #c0a86a;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .refresh-btn:hover {
+            background: #a8894a;
+        }
+        .total-count {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        @media (max-width: 768px) {
+            table { font-size: 12px; }
+            th, td { padding: 8px 10px; }
+            .hide-mobile { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1><i class="fa-solid fa-clipboard-list"></i> جميع الطلبات</h1>
+    <div class="total-count" id="orderCount">عدد الطلبات: 0</div>
+    <button class="refresh-btn" onclick="loadOrders()"><i class="fa-solid fa-sync-alt"></i> تحديث</button>
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>رقم الطلب</th>
+                    <th>الاسم</th>
+                    <th class="hide-mobile">الهاتف</th>
+                    <th>الموقع</th>
+                    <th>الطلبات</th>
+                    <th>الإجمالي</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody id="ordersBody">
+                <!-- سيتم عرض الطلبات هنا -->
+            </tbody>
+        </table>
+        <div id="noOrders" class="no-orders"><i class="fa-regular fa-face-smile"></i> لا توجد طلبات حالياً</div>
+    </div>
+</div>
+
+<script>
+    function loadOrders() {
+        const savedOrders = localStorage.getItem('othman_orders');
+        let orders = savedOrders ? JSON.parse(savedOrders) : [];
+        const tbody = document.getElementById('ordersBody');
+        const noOrders = document.getElementById('noOrders');
+        const orderCount = document.getElementById('orderCount');
+
+        if (orders.length === 0) {
+            tbody.innerHTML = '';
+            noOrders.style.display = 'block';
+            orderCount.textContent = 'عدد الطلبات: 0';
+            return;
+        }
+        noOrders.style.display = 'none';
+        orderCount.textContent = `عدد الطلبات: ${orders.length}`;
+
+        const statusMap = {
+            'pending': { label: 'قيد الانتظار', class: 'pending' },
+            'preparing': { label: 'قيد التحضير', class: 'preparing' },
+            'delivering': { label: 'خرج للتوصيل', class: 'delivering' },
+            'completed': { label: 'مكتمل', class: 'completed' }
+        };
+
+        let html = '';
+        orders.forEach((order, index) => {
+            const statusInfo = statusMap[order.status] || statusMap['pending'];
+            const displayNumber = order.order_number || ('ORD-' + String(index + 1).padStart(4, '0'));
+            html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${displayNumber}</strong></td>
+                    <td><strong>${order.customer_name || order.name || '-'}</strong></td>
+                    <td class="hide-mobile">${order.customer_phone || order.phone || '-'}</td>
+                    <td>${order.customer_location || order.location || '-'}</td>
+                    <td style="font-size:13px;">${order.items || '-'}</td>
+                    <td><strong>${order.total || '0.00'} د.أ</strong></td>
+                    <td><span class="status-badge ${statusInfo.class}">${statusInfo.label}</span></td>
+                    <td>${order.date || '-'}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    // تحميل عند فتح الصفحة
+    document.addEventListener('DOMContentLoaded', loadOrders);
+</script>
+</body>
+</html>

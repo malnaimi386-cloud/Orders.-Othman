@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+    <title>تتبع الطلب | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           خلفية متدرجة مع حركة (نفس باقي الصفحات)
+           ========================= */
+        body {
+            background: linear-gradient(-45deg, #fff5eb, #ffffff, #ffe0c2, #fff) !important;
+            background-size: 400% 400% !important;
+            animation: backgroundMove 10s ease infinite !important;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================
+           صفحة تتبع الطلب - Coming Soon
+           ========================= */
+
+        .track-page {
+            padding: 80px 0;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .coming-soon-container {
+            text-align: center;
+            padding: 20px;
+            background: transparent;
+            /* شفاف */
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .coming-soon-icon {
+            font-size: 80px;
+            color: #c0a86a;
+            margin-bottom: 20px;
+            animation: pulseIcon 2s infinite;
+        }
+
+        @keyframes pulseIcon {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .coming-soon-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #2c1810;
+            margin-bottom: 10px;
+        }
+
+        .coming-soon-title .arabic {
+            display: block;
+        }
+
+        .coming-soon-title .english {
+            display: block;
+            font-size: 32px;
+            color: #c0a86a;
+            margin-top: 5px;
+        }
+
+        .coming-soon-subtitle {
+            font-size: 18px;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .coming-soon-subtitle i {
+            color: #ff6b00;
+        }
+
+        /* =========================
+           خلفية متحركة شفافة
+           ========================= */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slideshow .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            animation: bgFade 20s infinite;
+        }
+
+        .bg-slideshow .bg-image:nth-child(1) { animation-delay: 0s; }
+        .bg-slideshow .bg-image:nth-child(2) { animation-delay: 5s; }
+        .bg-slideshow .bg-image:nth-child(3) { animation-delay: 10s; }
+        .bg-slideshow .bg-image:nth-child(4) { animation-delay: 15s; }
+
+        @keyframes bgFade {
+            0% { opacity: 0; }
+            10% { opacity: 0.4; }
+            28% { opacity: 0.4; }
+            40% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5) !important;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================
+           RESPONSIVE
+           ========================= */
+
+        @media (max-width: 768px) {
+            .coming-soon-title {
+                font-size: 32px;
+            }
+            .coming-soon-title .english {
+                font-size: 24px;
+            }
+            .coming-soon-icon {
+                font-size: 60px;
+            }
+            .coming-soon-subtitle {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .coming-soon-title {
+                font-size: 26px;
+            }
+            .coming-soon-title .english {
+                font-size: 20px;
+            }
+            .coming-soon-icon {
+                font-size: 50px;
+            }
+            .coming-soon-subtitle {
+                font-size: 14px;
+            }
+            .track-page {
+                padding: 60px 0;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ===== الخلفية المتغيرة ===== -->
+    <div class="bg-slideshow">
+        <div class="bg-image" style="background-image: url('images/شاورما.jpeg');"></div>
+        <div class="bg-image" style="background-image: url('images/بروستد.jpeg');"></div>
+        <div class="bg-image" style="background-image: url('images/برغر 1.jpeg');"></div>
+        <div class="bg-image" style="background-image: url('images/مشاوي.jpeg');"></div>
+    </div>
+    <div class="bg-overlay"></div>
+
+    <!-- ===== محتوى الصفحة ===== -->
+    <div class="content-wrapper">
+
+        <!-- =========================
+             الهيدر
+        ========================= -->
+
+        <header class="header">
+
+            <div class="container navbar">
+
+                <div class="logo">
+                    <img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+                    <h2>Othman Orders</h2>
+                </div>
+
+                           </div>
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="menu.html">المنيو</a></li>
+        <li><a href="offers.html">العروض</a></li>
+        <li><a href="cart.html">السلة 🛒</a></li>
+        <li><a href="tracking.html">تتبع الطلب</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+        <li><a href="stats.html">📊 الإحصائيات</a></li> 
+    </ul>
+</nav>
+
+
+                <div class="nav-icons">
+                    <button class="cart-btn" onclick="window.location.href='cart.html'">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cartCount">0</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             Coming Soon
+        ========================= -->
+
+        <section class="track-page">
+
+            <div class="container">
+
+                <div class="coming-soon-container">
+
+                    <div class="coming-soon-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <h1 class="coming-soon-title">
+                        <span class="arabic">⏳ قريباً!</span>
+                        <span class="english">Coming Soon</span>
+                    </h1>
+
+                   
+                </div>
+
+            </div>
+
+        </section>
+
+    </div> <!-- نهاية content-wrapper -->
+
+
+    <!-- =========================
+         JavaScript
+    ========================= -->
+
+    <script>
+        // =============================================
+        // تحديث عدد السلة
+        // =============================================
+
+        function updateCartCount() {
+            const cartCountSpan = document.getElementById('cartCount');
+            if (!cartCountSpan) return;
+
+            if (typeof cart !== 'undefined' && cart.length > 0) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountSpan.textContent = totalItems;
+            } else {
+                cartCountSpan.textContent = '0';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(updateCartCount, 500);
+        });
+
+        setInterval(updateCartCount, 10000);
+    </script>
+
+    <!-- ملفات JavaScript الخارجية -->
+    <script src="js/meals.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>

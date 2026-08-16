@@ -1,0 +1,360 @@
+/* ================================
+   الأقسام
+================================ */
+
+.menu-page {
+    padding: 60px 0;
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+
+.category-card {
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.10);
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.category-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.16);
+
+}
+
+
+.category-card img {
+
+    width: 100%;
+
+    height: 230px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+.category-info {
+
+    padding: 18px;
+
+    text-align: center;
+
+}
+
+
+.category-info h2 {
+
+    margin: 0 0 15px;
+
+    font-size: 22px;
+
+}
+
+
+.category-info button {
+
+    border: none;
+
+    background: #ff6b00;
+
+    color: white;
+
+    padding: 11px 22px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+}
+
+
+/* ================================
+   شبكة الأقسام
+================================ */
+
+#menuMeals {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 25px;
+
+}
+
+
+/* ================================
+   عنوان القسم
+================================ */
+
+.category-header {
+
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+}
+
+
+.category-header h2 {
+
+    margin: 0;
+
+    font-size: 30px;
+
+}
+
+
+.category-header button {
+
+    border: none;
+
+    background: #333;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+}
+
+
+/* ================================
+   شبكة الوجبات
+================================ */
+
+.meals-grid {
+
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 25px;
+
+}
+
+
+/* ================================
+   بطاقة الوجبة
+================================ */
+
+.meal-card {
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+
+    transition: .3s;
+
+}
+
+
+.meal-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+
+}
+
+
+.meal-image {
+
+    width: 100%;
+
+}
+
+
+.meal-image img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+.meal-info {
+
+    padding: 20px;
+
+}
+
+
+.meal-info h3 {
+
+    margin: 0 0 10px;
+
+    font-size: 21px;
+
+}
+
+
+.meal-info p {
+
+    color: #777;
+
+    line-height: 1.7;
+
+    min-height: 50px;
+
+}
+
+
+.meal-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+}
+
+
+.meal-footer span {
+
+    color: #ff6b00;
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+}
+
+
+.add-btn {
+
+    border: none;
+
+    background: #ff6b00;
+
+    color: #fff;
+
+    padding: 11px 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+}
+
+
+.add-btn:hover {
+
+    background: #e85e00;
+
+}
+
+
+/* ================================
+   موبايل
+================================ */
+
+@media (max-width: 700px) {
+
+    .menu-page {
+
+        padding: 35px 15px;
+
+    }
+
+    .menu-title {
+
+        font-size: 30px;
+
+    }
+
+    #menuMeals {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .category-card img {
+
+        height: 200px;
+
+    }
+
+    .category-header {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        align-items: stretch;
+
+        text-align: center;
+
+    }
+
+    .meal-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .add-btn {
+
+        width: 100%;
+
+    }
+
+}
